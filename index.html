@@ -19,8 +19,11 @@
   #overlay[hidden] { display: none; }
   #panel { margin: auto; max-width: 34em; padding: max(1em, env(safe-area-inset-top)) 1em max(1em, env(safe-area-inset-bottom)); text-align: center; }  /* margin auto: centered, scrolls when taller than the screen */
   button { font: inherit; padding: 0.4em 1.4em; }
-  #controls { position: fixed; bottom: max(16px, env(safe-area-inset-bottom)); left: 0; right: 0; display: flex; justify-content: center; gap: 12px; }
-  #controls[hidden] { display: none; }
+  #controls, #tokenControls, #confControls { position: fixed; bottom: max(16px, env(safe-area-inset-bottom)); left: 0; right: 0; display: flex; justify-content: center; gap: 12px; }
+  #controls[hidden], #tokenControls[hidden], #confControls[hidden] { display: none; }
+  #prompt { position: fixed; top: calc(max(12px, env(safe-area-inset-top)) + 30px); left: 16px; right: 16px; text-align: center; font-size: 1.1em; }
+  #prompt:empty { display: none; }
+  button:disabled { opacity: 0.45; }
   #clicks { position: fixed; top: max(12px, env(safe-area-inset-top)); right: 16px; color: #555; text-align: right; }
 </style>
 </head>
@@ -29,6 +32,9 @@
 <div id="status"></div>
 <div id="clicks"></div>
 <div id="controls" hidden><button id="endTrial">Finish trial (Enter)</button><button id="stopRun">Stop run (Esc)</button></div>
+<div id="prompt"></div>
+<div id="confControls" hidden><button id="conf1">Guess (1)</button><button id="conf2">Maybe (2)</button><button id="conf3">Sure (3)</button></div>
+<div id="tokenControls" hidden><button id="tkUndo">Undo</button><button id="tkClear">Clear</button><button id="tkDone">Done (Enter)</button></div>
 <div id="overlay"><div id="panel"></div></div>
 <script src="config.js"></script>
 <script src="task.js"></script>
