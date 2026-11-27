@@ -10,8 +10,8 @@ const CONFIG = {
   showMisses: false,     // true: missed clicks stay shaded on the ring until the trial ends
   missFadeMs: 1000,      // with showMisses false: a missed click is shaded, then fades out over this time; 0 = no shading
   colorBlocks: true,     // a new random pastel background for each block (consecutive hues differ by at least 90 deg)
-  deltaDeg: 20 / 3,      // a click at x tests the arc d(r, x) <= delta
-  coreDeg: 5,            // drawn arc: solid out to coreDeg, then a smooth fade out to deltaDeg
+  deltaDeg: 10,          // a click at x tests the arc d(r, x) <= delta
+  coreDeg: 7.5,          // drawn arc: solid out to coreDeg, then a smooth fade out to deltaDeg
   centerClick: true,     // a click on the center disk is needed before each ring click (also the first of a trial)
   centerScale: 1,        // center disk radius = centerScale * delta * ring radius, so its diameter = the search arc length
   feedbackMs: 700,       // time the found reward stays visible
